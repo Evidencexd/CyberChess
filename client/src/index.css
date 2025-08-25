@@ -1,0 +1,123 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(0, 0%, 0%);
+  --foreground: hsl(180, 100%, 50%);
+  --card: hsl(0, 0%, 6%);
+  --card-foreground: hsl(180, 100%, 50%);
+  --popover: hsl(0, 0%, 0%);
+  --popover-foreground: hsl(180, 100%, 50%);
+  --primary: hsl(180, 100%, 50%);
+  --primary-foreground: hsl(0, 0%, 0%);
+  --secondary: hsl(0, 0%, 16%);
+  --secondary-foreground: hsl(180, 100%, 50%);
+  --muted: hsl(0, 0%, 16%);
+  --muted-foreground: hsl(180, 50%, 70%);
+  --accent: hsl(180, 100%, 50%);
+  --accent-foreground: hsl(0, 0%, 0%);
+  --destructive: hsl(0, 85%, 60%);
+  --destructive-foreground: hsl(0, 0%, 98%);
+  --border: hsl(180, 100%, 50%);
+  --input: hsl(0, 0%, 16%);
+  --ring: hsl(180, 100%, 50%);
+  --cyber-cyan: hsl(180, 100%, 50%);
+  --cyber-blue: hsl(180, 100%, 50%);
+  --dark-gray: hsl(0, 0%, 10%);
+  --board-dark: hsl(0, 0%, 16%);
+  --font-cyber: 'Orbitron', monospace;
+  --radius: 0.5rem;
+}
+
+.dark {
+  --background: hsl(0, 0%, 0%);
+  --foreground: hsl(180, 100%, 50%);
+  --card: hsl(0, 0%, 6%);
+  --card-foreground: hsl(180, 100%, 50%);
+  --popover: hsl(0, 0%, 0%);
+  --popover-foreground: hsl(180, 100%, 50%);
+  --primary: hsl(180, 100%, 50%);
+  --primary-foreground: hsl(0, 0%, 0%);
+  --secondary: hsl(0, 0%, 16%);
+  --secondary-foreground: hsl(180, 100%, 50%);
+  --muted: hsl(0, 0%, 16%);
+  --muted-foreground: hsl(180, 50%, 70%);
+  --accent: hsl(180, 100%, 50%);
+  --accent-foreground: hsl(0, 0%, 0%);
+  --destructive: hsl(0, 85%, 60%);
+  --destructive-foreground: hsl(0, 0%, 98%);
+  --border: hsl(180, 100%, 50%);
+  --input: hsl(0, 0%, 16%);
+  --ring: hsl(180, 100%, 50%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-mono antialiased;
+    font-family: var(--font-cyber);
+  }
+}
+
+@layer utilities {
+  .cyber-glow {
+    box-shadow: 0 0 20px rgba(0, 255, 240, 0.5);
+  }
+  
+  .cyber-glow-intense {
+    box-shadow: 0 0 30px rgba(0, 255, 240, 0.8);
+  }
+  
+  .cyber-glow-soft {
+    box-shadow: 0 0 10px rgba(0, 255, 240, 0.3);
+  }
+  
+  .cyber-pulse {
+    animation: pulse-glow 2s infinite;
+  }
+  
+  .chess-piece {
+    transition: all 0.3s ease;
+    filter: drop-shadow(0 0 10px rgba(0, 255, 240, 0.6));
+  }
+  
+  .chess-piece:hover {
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 15px rgba(0, 255, 240, 0.8));
+  }
+  
+  .valid-move {
+    background: radial-gradient(circle, rgba(0, 255, 240, 0.3) 0%, transparent 70%);
+  }
+  
+  .selected-square {
+    background: rgba(0, 255, 240, 0.4);
+    box-shadow: inset 0 0 20px rgba(0, 255, 240, 0.6);
+  }
+  
+  .board-square-light {
+    background-color: hsl(0, 0%, 16%);
+  }
+  
+  .board-square-dark {
+    background-color: hsl(0, 0%, 0%);
+  }
+  
+  .cyber-text-glow {
+    text-shadow: 0 0 20px rgba(0, 255, 240, 0.8);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { 
+    box-shadow: 0 0 20px rgba(0, 255, 240, 0.5);
+  }
+  50% { 
+    box-shadow: 0 0 30px rgba(0, 255, 240, 0.8);
+  }
+}
