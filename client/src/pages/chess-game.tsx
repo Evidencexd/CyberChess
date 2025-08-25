@@ -26,7 +26,7 @@ export default function ChessGame() {
   }, []);
 
   return (
-    <div className="bg-black min-h-screen font-cyber text-cyber-cyan overflow-hidden">
+    <div className="min-h-screen font-cyber text-cyber-cyan overflow-hidden" style={{background: 'linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%)'}}>
       <div className="flex items-center justify-center min-h-screen p-4">
         <div className="flex gap-8 max-w-7xl w-full">
           {/* Main Chess Board Section */}
