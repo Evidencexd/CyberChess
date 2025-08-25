@@ -38,7 +38,7 @@ export function useChessGame() {
 
   const validMoves = useMemo(() => {
     if (!selectedSquare) return [];
-    return game.moves({ square: selectedSquare, verbose: true }).map(move => move.to);
+    return game.moves({ square: selectedSquare as any, verbose: true }).map(move => move.to);
   }, [game, selectedSquare]);
 
   const gameStatus = useMemo((): GameStatus => {
@@ -118,7 +118,7 @@ export function useChessGame() {
 
     if (selectedSquare) {
       // Try to make a move
-      const piece = game.get(selectedSquare);
+      const piece = game.get(selectedSquare as any);
       
       // Check for pawn promotion
       if (piece && piece.type === 'p' && 
@@ -132,7 +132,7 @@ export function useChessGame() {
       const moveSuccessful = makeMove({ from: selectedSquare, to: clickedSquare });
       if (!moveSuccessful) {
         // If move failed, try to select the clicked square instead
-        const piece = game.get(clickedSquare);
+        const piece = game.get(clickedSquare as any);
         if (piece && piece.color === game.turn()) {
           setSelectedSquare(clickedSquare);
         } else {
@@ -141,7 +141,7 @@ export function useChessGame() {
       }
     } else {
       // Select a piece
-      const piece = game.get(clickedSquare);
+      const piece = game.get(clickedSquare as any);
       if (piece && piece.color === game.turn()) {
         setSelectedSquare(clickedSquare);
       }

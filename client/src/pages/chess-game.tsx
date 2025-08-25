@@ -36,7 +36,7 @@ export default function ChessGame() {
               className="text-4xl font-bold mb-6 text-center cyber-glow cyber-text-glow"
               data-testid="game-title"
             >
-              HOLOGRAPHIC CHESS
+              CHESS NEXUS
             </h1>
             
             {/* Chess Board Container */}
